@@ -1,7 +1,6 @@
 # NeuralNetwork_Verifyer
 
 Write a script in src as 2 examples: `mnist_verification.py` and `mountaincar_verification.py`, then code your own `run.py` file to distribute datasets.
-# smc_nn_verification
 
 ## Comments
 1. The original "Robustness" paper uses sound and complete method to assign active/inactive status to each neuron at the beginning, while this method assign status gradually with approximation, which is sound but not complete. Check `assert_neuron_status` function for details.
