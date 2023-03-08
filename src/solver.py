@@ -8,7 +8,7 @@ class Solver:
     __slots__ = ('nn', 'certificate', 'classification_contract', 'loss_contract', 'done', 'solution', 'verbose', 'debug'
             , 'sat_solver', 'network_bool', 'contract_bool', 'contract_constraint', 'lp_solver', 'net_var', 'relu_var', 'slack_var')
     CLASSIFICATION_CONTRACT = True
-    LOSS_CONTRACT           = True
+    LOSS_CONTRACT           = False
     LOSS_BOUND              = 0.5
 
     def __init__(self, nn, certificate = None, verbose=False, debug = False):
@@ -65,7 +65,7 @@ class Solver:
 
         for l in range(1, len(self.nn.num_neuron)-1): # internal layers
             self.network_bool.append([])
-            for i in self.nn.nonlinear_neuron[l]:
+            for i in self.nn.nonlinear_neuron[l]: # The number of nonlinear neurons
                 self.network_bool[-1].append(z3.Bool("{}_{}".format(l, i)))
 
         #  print(self.nn.num_neuron)
@@ -129,18 +129,18 @@ class Solver:
         if self.loss_contract:
             self.contract_constraint.extend(self.nn.set_loss_constract_constraint(self.lp_solver, self.net_var, self.LOSS_BOUND))
         assert(self.contract_constraint)
-        self.contract_bool = [z3.Bool("constract_{}".format(i)) for i in range(len(self.contract_constraint))]
+        self.contract_bool = [z3.Bool("contract_{}".format(i)) for i in range(len(self.contract_constraint))]
 
         self.sat_solver.add(z3.Or(self.contract_bool))
 
         self.lp_solver.update()
 
-        if self.debug:
-            print(self.network_bool)
-            print(self.contract_bool)
-            print(self.contract_constraint)
-            print(self.sat_solver.assertions())
-            input()
+        #if self.debug:
+        print(self.network_bool)
+        #print(self.contract_bool)
+            #print(self.contract_constraint)
+            #print(self.sat_solver.assertions())
+            #input()
 
     def solve(self):
         # Initialize variables
@@ -149,14 +149,15 @@ class Solver:
             # SMC
             start_idx = 0
             while True:
-                solved, start_idx = self.solve_sat(start_idx)
+                print("\nIteration ", iteration)
+                solved, start_idx = self.solve_sat(start_idx) ## start_idx represents several contracts that we want to check.
                 if solved:
                     conflict = self.check_lp()
                     if conflict == []:
                         break
                     else:
                         self.sat_solver.add(z3.Or(conflict))
-                    #  print(conflict)
+                        #print(conflict)
                     #  print(self.sat_solver.assertions())
 
                 else:
@@ -178,14 +179,14 @@ class Solver:
         Solves SAT problem.
         """
         # Solve the SAT problem and fetch the solution
-        for i, b in enumerate(self.contract_bool[start_idx:], start_idx):
+        for i, b in enumerate(self.contract_bool[start_idx:], start_idx): # instersting
             
             # print("index: {}, bool: {}".format(i, b))
-            solved = self.sat_solver.check(b)
+            solved = self.sat_solver.check(b) ## Check b means check with this constraint
             if solved == z3.sat:
                 if self.debug:
                     print("sat result: True, model: {}".format(self.sat_solver.model()))
-                return True, i
+                return True, i # 
         if self.debug:
             print("sat result: False")
         return False, -1
@@ -199,12 +200,14 @@ class Solver:
         #  2. statuses are according to the model   (now we use this version)
 
         #  check boolean
-        #  neuron_status = [np.zeros(len(n)) for n in self.nn.nonlinear_neuron[:-1]]           # version 1
-        neuron_status = self.check_neuron_status()                                          # version 2
+        #  neuron_status = [np.zeros(len(n)) for n in self.nn.nonlinear_neuron[:-1]]                            # version 1
+        neuron_status = self.check_neuron_status()   ## check bool variables based on results from sat solver   # version 2
         contract_status = self.check_contract_status()
+        print("neuron_status: {}".format(neuron_status))
+        print("contract_status: {}".format(contract_status))
 
         neuron_constraint = []
-        contract_constraint = self.set_contract_constraint(contract_status)
+        contract_constraint = self.set_contract_constraint(contract_status) ## add constract lp constraint if 
         trivial_constraint = []
 
         #  assert_neuron_status_from_model = self.assert_neuron_status(True, neuron_status)    # version 1
@@ -253,6 +256,8 @@ class Solver:
             #  self.analysis(neuron_status)
 
             if (solved):
+                ## Solve the original SSF and find counter-examples
+                ## Counter-example produced from SSF will be better than reduced-SSF
                 checked = self.check_solution(neuron_status, trivial_constraint)
                 if checked:
                     self.remove_lp_constraint(neuron_constraint, contract_constraint, trivial_constraint)
@@ -269,7 +274,8 @@ class Solver:
 
                 self.remove_lp_constraint(neuron_constraint, contract_constraint, trivial_constraint)
                 return conflict
-
+            
+            ###
             assert_neuron_status_from_model = self.assert_neuron_status(assert_neuron_status_from_model, neuron_status)
             self.remove_lp_constraint(neuron_constraint, [], trivial_constraint)
 
@@ -280,7 +286,7 @@ class Solver:
         for layer, network_bool in enumerate(self.network_bool):
             for i, b in enumerate(network_bool):
                 #  print(layer, i, b, model[b])
-                if model[b] is None:
+                if model[b] is None: # ?
                     neuron_status[layer][i] = 0
                 elif model[b]:
                     neuron_status[layer][i] = 1
@@ -313,7 +319,7 @@ class Solver:
 
     def assert_neuron_status(self, assert_neuron_status_from_model, neuron_status):
         num_assertion = 0
-        if assert_neuron_status_from_model:
+        if assert_neuron_status_from_model: #ignore this part
             num = 3
             model = self.sat_solver.model()
 
@@ -338,7 +344,7 @@ class Solver:
                 relu_var = np.array([self.relu_var[l][self.nn.nonlinear_neuron_position(l, i)].x for i, n in enumerate(neuron_status[l])])
                 slack_var = np.array([self.slack_var[l][self.nn.nonlinear_neuron_position(l, i)].x for i, n in enumerate(neuron_status[l])])
                 data = np.minimum(relu_var, slack_var)
-                idx_array = np.argsort(data)[::-1]
+                idx_array = np.argsort(data)[::-1]  ## larger value first, just like PeregriNN
                 #  idx_array = np.arange(len(data))
                 #  print(l)
                 #  print(neuron_status)
@@ -384,7 +390,7 @@ class Solver:
                 for i, s in enumerate(neuron_status[l]):
                     if s == 1:
                         pos = self.nn.nonlinear_neuron_position(l, i)
-                        objective += l * self.slack_var[l][pos]
+                        objective += l * self.slack_var[l][pos]  ## sum of slack variables
                     elif s == -1:
                         pos = self.nn.nonlinear_neuron_position(l, i)
                         objective += l * self.relu_var[l][pos]
@@ -413,6 +419,7 @@ class Solver:
             return self.lp_solver.Status == 2 and self.lp_solver.objVal == 0
         else: assert(False)
 
+    ##
     def check_solution(self, neuron_status, trivial_constraint):
         if self.certificate == "DUAL":
 
@@ -455,6 +462,7 @@ class Solver:
         #      print("target: {}".format(self.nn.evaluate(input_data)))
         #      input()
 
+        ## check if the output examples are real counter-examples.
         if self.classification_contract and target != self.nn.target:
             self.solution = (input_data, output)
             return True
