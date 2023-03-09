@@ -1,0 +1,316 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+AND	src/SMConvexSolver.py	/^def AND(*b):$/;"	f
+BoolVar2Int	src/SMConvexSolver.py	/^def BoolVar2Int(b):$/;"	f
+CLASSIFICATION_CONTRACT	src/solver.py	/^    CLASSIFICATION_CONTRACT = True$/;"	v	class:Solver
+Checker	src/perception_system_verification.py	/^Checker = gp.Model()$/;"	v
+EstimatePosition	src/perception_system_verification.py	/^def EstimatePosition(img):$/;"	f
+IMPLIES	src/SMConvexSolver.py	/^def IMPLIES(b1, b2):$/;"	f
+KerasNN	tool/PeregriNN/NeuralNetwork.py	/^class KerasNN(NeuralNetworkStruct):$/;"	c
+LOSS_BOUND	src/solver.py	/^    LOSS_BOUND              = 0.5$/;"	v	class:Solver
+LOSS_CONTRACT	src/solver.py	/^    LOSS_CONTRACT           = False$/;"	v	class:Solver
+LPClause	src/SMConvexSolver.py	/^def LPClause(A, b, rVars, sense = "L"):$/;"	f
+NOT	src/SMConvexSolver.py	/^def NOT(b):$/;"	f
+Net	data/MNIST/model.py	/^class Net(nn.Module):$/;"	c
+Net	data/test/model.py	/^class Net(nn.Module):$/;"	c
+NeuralNetwork	src/neural_network.py	/^class NeuralNetwork():$/;"	c
+NeuralNetworkStruct	tool/PeregriNN/NeuralNetwork.py	/^class NeuralNetworkStruct(object):$/;"	c
+OR	src/SMConvexSolver.py	/^def OR(*b):$/;"	f
+QPClause	src/SMConvexSolver.py	/^def QPClause(Q, c, b, rVars, sense = "L"):$/;"	f
+SMConvexSolver	src/SMConvexSolver.py	/^class SMConvexSolver:$/;"	c
+Solver	src/solver.py	/^class Solver:$/;"	c
+Solver	tool/PeregriNN/solver.py	/^class Solver():$/;"	c
+SymbolicInterval	tool/PeregriNN/NeuralNetwork.py	/^class SymbolicInterval(object):$/;"	c
+TIMEOUT	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^TIMEOUT = 6000$/;"	v
+TIMEOUT	figure/code/Figure_scalibility_sensitivity.py	/^TIMEOUT = 6000$/;"	v
+TimeOutException	tool/PeregriNN/peregriNN.py	/^class TimeOutException(Exception):$/;"	c
+__add_NN_constraints	tool/PeregriNN/solver.py	/^    def __add_NN_constraints(self,model, nn):$/;"	m	class:Solver	file:
+__compute_IA_bounds	tool/PeregriNN/NeuralNetwork.py	/^    def __compute_IA_bounds(self):$/;"	m	class:NeuralNetworkStruct	file:
+__compute_sym_bounds	tool/PeregriNN/NeuralNetwork.py	/^    def __compute_sym_bounds(self):$/;"	m	class:NeuralNetworkStruct	file:
+__create_init_model	tool/PeregriNN/solver.py	/^    def __create_init_model(self):$/;"	m	class:Solver	file:
+__extractSATModel	src/SMConvexSolver.py	/^    def __extractSATModel(self):$/;"	m	class:SMConvexSolver	file:
+__generateCounterExample	src/SMConvexSolver.py	/^    def __generateCounterExample(self, constrainedConvSolver, convIFModel):$/;"	m	class:SMConvexSolver	file:
+__init__	data/MNIST/model.py	/^    def __init__(self, layer):$/;"	m	class:Net
+__init__	data/test/model.py	/^    def __init__(self):$/;"	m	class:Net
+__init__	src/SMConvexSolver.py	/^    def __init__(self, numOfBoolVars, numOfRealVars, numOfConvexIFClauses,$/;"	m	class:SMConvexSolver
+__init__	src/neural_network.py	/^    def __init__(self):$/;"	m	class:NeuralNetwork
+__init__	src/solver.py	/^    def __init__(self, nn, certificate = None, verbose=False, debug = False):$/;"	m	class:Solver
+__init__	tool/PeregriNN/NeuralNetwork.py	/^    def __init__(self ,layers_sizes=[], load_weights = False, input_bounds = None):$/;"	m	class:NeuralNetworkStruct
+__init__	tool/PeregriNN/NeuralNetwork.py	/^    def __init__(self, low, upp, interval = None):$/;"	m	class:SymbolicInterval
+__init__	tool/PeregriNN/peregriNN.py	/^    def __init__(self, *args, **kwargs):$/;"	m	class:TimeOutException
+__init__	tool/PeregriNN/solver.py	/^    def __init__(self, network = None, target = -1,maxIter = 100000,property_check=None, samples = None,check_prop_samples = None, INSTR=False,convex_calls =0,MAX_DEPTH=30):$/;"	m	class:Solver
+__init_nonliear_neuron	src/neural_network.py	/^    def __init_nonliear_neuron(self): #$/;"	m	class:NeuralNetwork	file:
+__load_pt_model	src/neural_network.py	/^    def __load_pt_model(self, model):$/;"	m	class:NeuralNetwork	file:
+__load_tf_model	src/neural_network.py	/^    def __load_tf_model(self, model):$/;"	m	class:NeuralNetwork	file:
+__prepareConvexProblem	src/SMConvexSolver.py	/^    def __prepareConvexProblem(self, convIFModel):$/;"	m	class:SMConvexSolver	file:
+__prepare_problem	tool/PeregriNN/solver.py	/^    def __prepare_problem(self,model, nn):$/;"	m	class:Solver	file:
+__set_stats	tool/PeregriNN/NeuralNetwork.py	/^    def __set_stats(self,stats):$/;"	m	class:NeuralNetworkStruct	file:
+__slackConstraint	src/SMConvexSolver.py	/^    def __slackConstraint(self, constraint, slackVariable):$/;"	m	class:SMConvexSolver	file:
+__slackLPConstraint	src/SMConvexSolver.py	/^    def __slackLPConstraint(self, constraint, slackVariable):$/;"	m	class:SMConvexSolver	file:
+__slackQPConstraint	src/SMConvexSolver.py	/^    def __slackQPConstraint(self, constraint, slackVariable):$/;"	m	class:SMConvexSolver	file:
+__slots__	src/neural_network.py	/^    __slots__ = ('weight', "biase", "num_neuron", "output", "target", "bound_before_activation", "equation_before_activation", "equation_after_activation", "neuron_status", "nonlinear_neuron")$/;"	v	class:NeuralNetwork
+__slots__	src/solver.py	/^    __slots__ = ('nn', 'certificate', 'classification_contract', 'loss_contract', 'done', 'solution', 'verbose', 'debug'$/;"	v	class:Solver
+__softmax	src/neural_network.py	/^    def __softmax(x):$/;"	m	class:NeuralNetwork	file:
+__solveConvexProblem	src/SMConvexSolver.py	/^    def __solveConvexProblem(self, constrainedConvSolver, convIFModel):$/;"	m	class:SMConvexSolver	file:
+__str__	src/neural_network.py	/^    def __str__(self):$/;"	m	class:NeuralNetwork	file:
+__str_format	src/neural_network.py	/^        def __str_format(data, num_space = 0):$/;"	f	function:NeuralNetwork.__str__	file:
+_generateCounterExampleThreadRun	src/SMConvexSolver.py	/^def _generateCounterExampleThreadRun(counterExampleConvSolver, instanceindex, return_q):$/;"	f
+addBoolConstraint	src/SMConvexSolver.py	/^    def addBoolConstraint(self, constraint):$/;"	m	class:SMConvexSolver
+addConvConstraint	src/SMConvexSolver.py	/^    def addConvConstraint(self, constraint):$/;"	m	class:SMConvexSolver
+addInterfaceConstraint	src/SMConvexSolver.py	/^    def addInterfaceConstraint(self, constraint):$/;"	m	class:SMConvexSolver
+add_linear_constraints	tool/PeregriNN/solver.py	/^    def add_linear_constraints(self, A, x, b, sense = GRB.LESS_EQUAL):$/;"	m	class:Solver
+add_objective	tool/PeregriNN/solver.py	/^    def add_objective(self,model, fixed_relus = None):$/;"	m	class:Solver
+alarm_handler	tool/PeregriNN/peregriNN.py	/^def alarm_handler(signum, frame):$/;"	f
+analysis	src/solver.py	/^    def analysis(self, neuron_status):$/;"	m	class:Solver
+args	tool/PeregriNN/peregriNN.py	/^    args = parser.parse_args()$/;"	v
+assert_neuron_status	src/solver.py	/^    def assert_neuron_status(self, assert_neuron_status_from_model, neuron_status):$/;"	m	class:Solver
+backgroundImage	src/perception_system_verification.py	/^backgroundImage = imageio.imread('..\/data\/MountainCar\/Background.jpg')$/;"	v
+base_dir	run.py	/^base_dir = os.path.dirname(os.path.abspath(__file__))$/;"	v
+bestAction	src/perception_system_verification.py	/^    bestAction = np.argmax(dqnmodel.predict(tf.convert_to_tensor([state])))$/;"	v
+c	test/test_example1.py	/^c = []$/;"	v
+c	test/test_example2.py	/^c = []$/;"	v
+c	test/test_gurobi.py	/^c = []$/;"	v
+check_SAT	tool/PeregriNN/solver.py	/^    def check_SAT(self,model):   $/;"	m	class:Solver
+check_contract_status	src/solver.py	/^    def check_contract_status(self):$/;"	m	class:Solver
+check_current_status	src/neural_network.py	/^    def check_current_status(self, layer, idx):$/;"	m	class:NeuralNetwork
+check_lp	src/solver.py	/^    def check_lp(self):$/;"	m	class:Solver
+check_neuron_status	src/solver.py	/^    def check_neuron_status(self):$/;"	m	class:Solver
+check_prop_samples	tool/PeregriNN/peregriNN.py	/^def check_prop_samples(nn,samples,target):$/;"	f
+check_property	tool/PeregriNN/peregriNN.py	/^def check_property(network,x,target):$/;"	f
+check_solution	src/solver.py	/^    def check_solution(self, neuron_status, trivial_constraint):$/;"	m	class:Solver
+check_status	src/neural_network.py	/^    def check_status(self, layer, idx):$/;"	m	class:NeuralNetwork
+command	run.py	/^command = "python3 src\/mnist_verification.py"$/;"	v
+command	src/perception_system_verification.py	/^command = "python3 mountaincar_verification.py"$/;"	v
+compare	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^def compare(data):$/;"	f
+compare	tool/PeregriNN/solver.py	/^        def compare(l1,l2):$/;"	f	function:Solver.check_SAT
+compute_L_LB	tool/PeregriNN/NeuralNetwork.py	/^    def compute_L_LB(self):$/;"	m	class:NeuralNetworkStruct
+compute_L_UB	tool/PeregriNN/NeuralNetwork.py	/^    def compute_L_UB(self):$/;"	m	class:NeuralNetworkStruct
+compute_bound	src/neural_network.py	/^        def compute_bound(equation, interval):$/;"	f	function:NeuralNetwork.compute_bound
+compute_bound	src/neural_network.py	/^    def compute_bound(self, neuron_status = None):$/;"	m	class:NeuralNetwork
+compute_lp_dual	src/solver.py	/^    def compute_lp_dual(self, neuron_status, contract_status):$/;"	m	class:Solver
+compute_lp_iis	src/solver.py	/^    def compute_lp_iis(self, neuron_status, contract_status, neuron_constraint, contract_constraint):$/;"	m	class:Solver
+compute_lp_normal	src/solver.py	/^    def compute_lp_normal(self, neuron_status, contract_status):$/;"	m	class:Solver
+compute_new_neuron_status	src/neural_network.py	/^    def compute_new_neuron_status(self):$/;"	m	class:NeuralNetwork
+concrete_Mlower_bound	tool/PeregriNN/NeuralNetwork.py	/^    def concrete_Mlower_bound(self, equations, interval):$/;"	m	class:SymbolicInterval
+concrete_Mupper_bound	tool/PeregriNN/NeuralNetwork.py	/^    def concrete_Mupper_bound(self, equations, interval):$/;"	m	class:SymbolicInterval
+concrete_lower_bound	tool/PeregriNN/NeuralNetwork.py	/^    def concrete_lower_bound(self, equation, interval):$/;"	m	class:SymbolicInterval
+concrete_upper_bound	tool/PeregriNN/NeuralNetwork.py	/^    def concrete_upper_bound(self, equation, interval):$/;"	m	class:SymbolicInterval
+controller_time	src/perception_system_verification.py	/^controller_time = end - start$/;"	v
+convertBuffertoImage	src/perception_system_verification.py	/^def convertBuffertoImage(img):$/;"	f
+count_changes	tool/PeregriNN/utils/sample_network.py	/^def count_changes(nn,phases):$/;"	f
+count_changes_layer	tool/PeregriNN/utils/sample_network.py	/^def count_changes_layer(nn,layer_idx,phases,fixed_relus):$/;"	f
+count_regions	tool/PeregriNN/utils/sample_network.py	/^def count_regions(nn, phases):$/;"	f
+counterExp	figure/code/Figure_counterexample.py	/^    counterExp = counterExp.reshape((28,28))$/;"	v
+data	data/test/image.py	/^data = np.array([[0]], dtype = float)$/;"	v
+data	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^data = []$/;"	v
+data	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^data = np.array(data, dtype = np.float32)$/;"	v
+data	figure/code/Figure_scalibility_sensitivity.py	/^data = []$/;"	v
+data	figure/code/Figure_scalibility_sensitivity.py	/^data = np.array(data, dtype = np.float32)$/;"	v
+data	figure/code/Table_training_validation.py	/^        data = test(m)$/;"	v
+dataDict	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^dataDict = {}$/;"	v
+dataDict	figure/code/Figure_scalibility_sensitivity.py	/^dataDict = {}$/;"	v
+dataset1	data/MNIST/image.py	/^dataset1 = datasets.MNIST('.\/', train=True, download=True)$/;"	v
+dataset2	data/MNIST/image.py	/^dataset2 = datasets.MNIST('.\/', train=False, download=True)$/;"	v
+delta	figure/code/Figure_counterexample.py	/^delta = [0.04, 0.05, 0.06, 0.07, 0.08, 0.09]$/;"	v
+delta	figure/code/Figure_scalibility_sensitivity.py	/^delta = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08]$/;"	v
+delta	src/neural_network.py	/^    delta = 0.01$/;"	v	class:NeuralNetwork
+delta	src/perception_system_verification.py	/^delta = 0.01$/;"	v
+delta	src/perception_system_verification.py	/^delta = 0.08 #robustness threshold, obtained from the neural net verification$/;"	v
+delta	src/solver.py	/^    delta = 0.35$/;"	v
+delta_list	run.py	/^delta_list = [ 0.06 ]$/;"	v
+dfs	tool/PeregriNN/solver.py	/^    def dfs(self, model, nn, infeasible_relus,fixed_relus,layers_masks, depth = 0,undecided_relus = [],paths = 0):$/;"	m	class:Solver
+dir_path	src/SMConvexSolver.py	/^dir_path = os.path.dirname(os.path.realpath(__file__))$/;"	v
+dqnmodel	src/perception_system_verification.py	/^dqnmodel = load_model('..\/data\/MountainCar\/MCDQN.h5')$/;"	v
+end	src/perception_system_verification.py	/^end = time.time()$/;"	v
+env	src/perception_system_verification.py	/^env = gym.make('MountainCar-v0', render_mode="rgb_array")$/;"	v
+eps	src/neural_network.py	/^eps = 1E-3$/;"	v
+eps	tool/PeregriNN/NeuralNetwork.py	/^eps = 1E-5$/;"	v
+eps	tool/PeregriNN/peregriNN.py	/^eps = 1E-5$/;"	v
+eps	tool/PeregriNN/solver.py	/^eps = 1E-5$/;"	v
+estimatedPosition	src/perception_system_verification.py	/^    estimatedPosition = EstimatePosition(image);$/;"	v
+estimated_state	src/perception_system_verification.py	/^estimated_state = Checker.addVars(200, name="estimated_state")$/;"	v
+eval_and_update_Lip	tool/PeregriNN/NeuralNetwork.py	/^    def eval_and_update_Lip(self, input):$/;"	m	class:NeuralNetworkStruct
+evaluate	src/neural_network.py	/^    def evaluate(self, data, softmax = False):$/;"	m	class:NeuralNetwork
+evaluate	tool/PeregriNN/NeuralNetwork.py	/^    def evaluate(self,input):$/;"	m	class:NeuralNetworkStruct
+extract	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^def extract(s):$/;"	f
+extract	figure/code/Figure_scalibility_sensitivity.py	/^def extract(s):$/;"	f
+fix_after_propgt	tool/PeregriNN/solver.py	/^    def fix_after_propgt(self,model,nn):$/;"	m	class:Solver
+fix_relu	tool/PeregriNN/solver.py	/^    def fix_relu(self, model, nn, fixed_relus):$/;"	m	class:Solver
+forward	data/MNIST/model.py	/^    def forward(self, x):$/;"	m	class:Net
+forward	data/test/model.py	/^    def forward(self, x):$/;"	m	class:Net
+forward_linear	src/neural_network.py	/^        def forward_linear(weight, bias, lower_eq, upper_eq):$/;"	f	function:NeuralNetwork.compute_bound
+forward_linear	tool/PeregriNN/NeuralNetwork.py	/^    def forward_linear(self, weights):$/;"	m	class:SymbolicInterval
+forward_relu	src/neural_network.py	/^        def forward_relu(lower_eq_bound, upper_eq_bound, lower_eq, upper_eq, positive_neuron = None, negative_neuron = None):$/;"	f	function:NeuralNetwork.compute_bound
+forward_relu	tool/PeregriNN/NeuralNetwork.py	/^    def forward_relu(self,layer = -1,nonlin_relus = [],inact_relus = [],act_relus = []):$/;"	m	class:SymbolicInterval
+getIIS	tool/PeregriNN/solver.py	/^    def getIIS(self,fname):$/;"	m	class:Solver
+getIteration	run.py	/^def getIteration():$/;"	f
+getIteration	src/perception_system_verification.py	/^def getIteration():$/;"	f
+getResult	run.py	/^def getResult():$/;"	f
+getResult	src/perception_system_verification.py	/^def getResult():$/;"	f
+getTime	run.py	/^def getTime():$/;"	f
+get_phases	tool/PeregriNN/NeuralNetwork.py	/^    def get_phases(self, input):$/;"	m	class:NeuralNetworkStruct
+handler	src/mnist_verification.py	/^def handler(signum, frame):$/;"	f
+handler	src/mountaincar_verification.py	/^def handler(signum, frame):$/;"	f
+i	figure/code/Figure_scalibility_sensitivity.py	/^    i = i + 1$/;"	v
+i	figure/code/Figure_scalibility_sensitivity.py	/^i = 0$/;"	v
+i2	test/test_example1.py	/^i2 = solver.addVar(vtype=GRB.CONTINUOUS, name="i2", lb = -1* GRB.INFINITY)$/;"	v
+i2	test/test_example2.py	/^i2 = solver.addVar(vtype=GRB.CONTINUOUS, name="i2", lb = -1* GRB.INFINITY)$/;"	v
+i2	test/test_gurobi.py	/^i2 = solver.addVar(vtype=GRB.CONTINUOUS, name="i2", lb = -1* GRB.INFINITY)$/;"	v
+i3	test/test_example1.py	/^i3 = solver.addVar(vtype=GRB.CONTINUOUS, name="i3", lb = -1* GRB.INFINITY)$/;"	v
+i3	test/test_example2.py	/^i3 = solver.addVar(vtype=GRB.CONTINUOUS, name="i3", lb = -1* GRB.INFINITY)$/;"	v
+i3	test/test_gurobi.py	/^i3 = solver.addVar(vtype=GRB.CONTINUOUS, name="i3", lb = -1* GRB.INFINITY)$/;"	v
+i4	test/test_example1.py	/^i4 = solver.addVar(vtype=GRB.CONTINUOUS, name="i4", lb = -1* GRB.INFINITY)$/;"	v
+i4	test/test_gurobi.py	/^i4 = solver.addVar(vtype=GRB.CONTINUOUS, name="i4", lb = -1* GRB.INFINITY)$/;"	v
+idx	figure/code/Figure_scalibility_sensitivity.py	/^        idx = dataDict[(model_name, "train_2.jpg", d)]$/;"	v
+idx	figure/code/Figure_scalibility_sensitivity.py	/^        idx = dataDict[(model_name, "train_3.jpg", d)]$/;"	v
+image	data/MNIST/image.py	/^    image = dataset1[i][0]$/;"	v
+image	data/MNIST/image.py	/^    image = dataset2[i][0]$/;"	v
+image	data/test/image.py	/^image = Image.fromarray(data)$/;"	v
+image	data/test/image.py	/^image = image.convert("P")$/;"	v
+image	figure/code/Figure_counterexample.py	/^image = Image.open(image_file)$/;"	v
+image	figure/code/Figure_counterexample.py	/^image = np.array(image).reshape((-1))\/255.0$/;"	v
+image	src/neural_network.py	/^    image = Image.open("data\/MNIST\/image\/train_2.jpg")$/;"	v	class:NeuralNetwork
+image	src/neural_network.py	/^    image = np.array(image).reshape((-1))\/255.0$/;"	v	class:NeuralNetwork
+image	src/perception_system_verification.py	/^    image = env.render()$/;"	v
+image	src/solver.py	/^    image = Image.open("data\/test\/image\/image_1.jpg")$/;"	v
+image	src/solver.py	/^    image = np.array(image).reshape((-1))\/255.0$/;"	v
+image_file	figure/code/Figure_counterexample.py	/^image_file = "..\/..\/..\/NeuralNetwork_Verifier\/data\/MNIST\/image\/train_2.jpg"$/;"	v
+image_list	run.py	/^image_list = ["{}\/data\/MNIST\/image\/train_1.jpg".format(base_dir), "{}\/data\/MNIST\/image\/train_2.jpg".format(base_dir), "{}\/data\/MNIST\/image\/train_3.jpg".format(base_dir), "{}\/data\/MNIST\/image\/train_4.jpg".format(base_dir), "{}\/data\/MNIST\/image\/train_5.jpg".format(base_dir)]$/;"	v
+image_name	run.py	/^                image_name = image.split('\/')[-1]$/;"	v
+index	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^        index = dataDict[(model, image, delta)]$/;"	v
+index	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^index = [0, 2]$/;"	v
+index	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^index = [1, 3]$/;"	v
+index	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^index = [2, 4]$/;"	v
+index	figure/code/Figure_scalibility_sensitivity.py	/^        index = dataDict[(model, image, delta)]$/;"	v
+init	src/solver.py	/^    def init(self):$/;"	m	class:Solver
+iteration	run.py	/^                iteration = getIteration()$/;"	v
+iteration	src/perception_system_verification.py	/^    iteration = getIteration()$/;"	v
+lb	figure/code/Figure_counterexample.py	/^    lb = np.maximum(image - d, 0)$/;"	v
+lb	src/neural_network.py	/^    lb = np.maximum(image - delta, 0)$/;"	v	class:NeuralNetwork
+lb	src/solver.py	/^    lb = np.maximum(image - delta, 0)$/;"	v
+load_model	src/neural_network.py	/^    def load_model(self, model):$/;"	m	class:NeuralNetwork
+loss	figure/code/Figure_counterexample.py	/^    loss = np.sum(np.abs(output - nn.output))$/;"	v
+m	data/test/model.py	/^m = Net()$/;"	v
+main	data/MNIST/model.py	/^def main():$/;"	f
+main	tool/PeregriNN/peregriNN.py	/^def main(args):$/;"	f
+maxSize	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^maxSize = np.max(plot_data) + 0.1$/;"	v
+max_iteration	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^max_iteration = max(np.max(data[:, 1]), np.max(data[:, 3]))$/;"	v
+max_iteration	figure/code/Figure_scalibility_sensitivity.py	/^max_iteration = max(np.max(data[:, 1]), np.max(data[:, 3]))$/;"	v
+minSize	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^minSize = np.min(plot_data) - 0.1$/;"	v
+model	figure/code/Table_training_validation.py	/^model = ["net_64.pt", "net_128.pt", "net_256.pt", "net_64_64.pt", "net_128_64.pt", "net_32.pt", "net_32_32.pt", "net_32_32_32.pt", "net_32_32_32_32.pt"]$/;"	v
+model	src/perception_system_verification.py	/^model = "..\/data\/MountainCar\/MCDQN.h5"$/;"	v
+model_list	run.py	/^model_list = []$/;"	v
+model_name	figure/code/Figure_counterexample.py	/^model_name = "..\/..\/..\/NeuralNetwork_Verifier\/data\/MNIST\/model\/net_64_32.pt"$/;"	v
+model_name	figure/code/Figure_scalibility_sensitivity.py	/^    model_name = "(784, {}, 10)".format(", ".join([str(m) for m in key]))$/;"	v
+model_name	figure/code/Figure_scalibility_sensitivity.py	/^    model_name = "net_{}.pt".format("_".join([str(m) for m in model]))$/;"	v
+model_name	run.py	/^                model_name = model.split('\/')[-1]$/;"	v
+neuron_status	src/neural_network.py	/^    neuron_status = [[]]$/;"	v	class:NeuralNetwork
+new_mirror	data/MNIST/model.py	/^new_mirror = 'https:\/\/ossci-datasets.s3.amazonaws.com\/mnist'$/;"	v
+nn	figure/code/Figure_counterexample.py	/^    nn = NeuralNetwork()$/;"	v
+nn	src/neural_network.py	/^    nn = NeuralNetwork()$/;"	v	class:NeuralNetwork
+nn	src/solver.py	/^    nn = NeuralNetwork()$/;"	v
+nn	tool/PeregriNN/NeuralNetwork.py	/^    nn = KerasNN()$/;"	v	class:KerasNN
+nonlinear_neuron_position	src/neural_network.py	/^    def nonlinear_neuron_position(self, layer, idx):$/;"	m	class:NeuralNetwork
+normalize_input	tool/PeregriNN/NeuralNetwork.py	/^    def normalize_input(self,val):$/;"	m	class:NeuralNetworkStruct
+normalize_output	tool/PeregriNN/NeuralNetwork.py	/^    def normalize_output(self,val):$/;"	m	class:NeuralNetworkStruct
+o1	test/test_example1.py	/^o1 = solver.addVar(vtype=GRB.CONTINUOUS, name="o1", ub = 1)$/;"	v
+o1	test/test_example2.py	/^o1 = solver.addVar(vtype=GRB.CONTINUOUS, name="o1", ub = 1)$/;"	v
+o1	test/test_gurobi.py	/^o1 = solver.addVar(vtype=GRB.CONTINUOUS, name="o1", ub = 1)$/;"	v
+o2	test/test_example1.py	/^o2 = solver.addVar(vtype=GRB.CONTINUOUS, name="o2", lb = -1* GRB.INFINITY)$/;"	v
+o2	test/test_example2.py	/^o2 = solver.addVar(vtype=GRB.CONTINUOUS, name="o2", lb = -1* GRB.INFINITY)$/;"	v
+o2	test/test_gurobi.py	/^o2 = solver.addVar(vtype=GRB.CONTINUOUS, name="o2", lb = -1* GRB.INFINITY)$/;"	v
+o3	test/test_example1.py	/^o3 = solver.addVar(vtype=GRB.CONTINUOUS, name="o3", lb = -1* GRB.INFINITY)$/;"	v
+o3	test/test_example2.py	/^o3 = solver.addVar(vtype=GRB.CONTINUOUS, name="o3", lb = -1* GRB.INFINITY)$/;"	v
+o3	test/test_gurobi.py	/^o3 = solver.addVar(vtype=GRB.CONTINUOUS, name="o3", lb = -1* GRB.INFINITY)$/;"	v
+o4	test/test_example1.py	/^o4 = solver.addVar(vtype=GRB.CONTINUOUS, name="o4", lb = -1* GRB.INFINITY)$/;"	v
+o4	test/test_example2.py	/^o4 = solver.addVar(vtype=GRB.CONTINUOUS, name="o4", lb = -1* GRB.INFINITY)$/;"	v
+o4	test/test_gurobi.py	/^o4 = solver.addVar(vtype=GRB.CONTINUOUS, name="o4", lb = -1* GRB.INFINITY)$/;"	v
+o5	test/test_example1.py	/^o5 = solver.addVar(vtype=GRB.CONTINUOUS, name="o5", lb = -1* GRB.INFINITY)$/;"	v
+o5	test/test_gurobi.py	/^o5 = solver.addVar(vtype=GRB.CONTINUOUS, name="o5", lb = -1* GRB.INFINITY)$/;"	v
+observedStates	src/perception_system_verification.py	/^observedStates = []$/;"	v
+output	run.py	/^                output = ", ".join(["{}"] * len(output_data)) + "\\n"$/;"	v
+output	src/perception_system_verification.py	/^    output = ", ".join(["{}"] * len(output_data)) + "\\n"$/;"	v
+output_data	run.py	/^                output_data = [model_name, image_name, delta, time, iteration, result]$/;"	v
+output_data	src/perception_system_verification.py	/^    output_data = [state, delta, iteration, result]$/;"	v
+parse_network	tool/PeregriNN/NeuralNetwork.py	/^    def parse_network(self, model_file,type = 'Acas'):$/;"	m	class:NeuralNetworkStruct
+parse_network	tool/PeregriNN/NeuralNetwork.py	/^    def parse_network(self, model_file,type = 'Keras'):$/;"	m	class:KerasNN
+parser	tool/PeregriNN/peregriNN.py	/^    parser = argparse.ArgumentParser(description="PeregriNN model checker")$/;"	v
+perception_time	src/perception_system_verification.py	/^perception_time = end - start$/;"	v
+pick_dim	tool/PeregriNN/utils/sample_network.py	/^def pick_dim(nn,bounds):$/;"	f
+plot_data	figure/code/Figure_comparison_between_iis_dual_peregriNN.py	/^plot_data = data[:, [index[0], index[1]]]$/;"	v
+plot_data	figure/code/Figure_scalibility_sensitivity.py	/^plot_data = {(32,): [], (32, 32): [], (32, 32, 32): [], (32, 32, 32, 32): []}$/;"	v
+print_solution	src/solver.py	/^    def print_solution(self):$/;"	m	class:Solver
+print_summary	tool/PeregriNN/peregriNN.py	/^def print_summary(network,prop, safety, time, extra = None):$/;"	f
+print_summary	tool/PeregriNN/utils/sample_network.py	/^def print_summary(network,prop, safety, time):$/;"	f
+recompute_bounds	tool/PeregriNN/NeuralNetwork.py	/^    def recompute_bounds(self,layers_mask):$/;"	m	class:NeuralNetworkStruct
+remove_lp_constraint	src/solver.py	/^    def remove_lp_constraint(self, neuron_constraint, contract_constraint, trivial_constraint):$/;"	m	class:Solver
+result	run.py	/^                result = getResult()$/;"	v
+result	src/perception_system_verification.py	/^    result = getResult()$/;"	v
+run_instance	tool/PeregriNN/peregriNN.py	/^def run_instance(network, input_bounds, check_property, target, out_idx, adv_found,convex_calls = 0, max_depth =30):$/;"	f
+s	test/test_example1.py	/^s = []$/;"	v
+s	test/test_example2.py	/^s = []$/;"	v
+s	test/test_gurobi.py	/^s = []$/;"	v
+sample_network	tool/PeregriNN/utils/sample_network.py	/^def sample_network(nn,bounds,num_samples):$/;"	f
+setConvIFClause	src/SMConvexSolver.py	/^    def setConvIFClause(self, clause, index):$/;"	m	class:SMConvexSolver
+setLowerBound	src/SMConvexSolver.py	/^    def setLowerBound(self, rVar, bound): #if you want a lower bound that is not -infinity$/;"	m	class:SMConvexSolver
+setUpperBound	src/SMConvexSolver.py	/^    def setUpperBound(self, rVar, bound): # if you want an upper bound that is not infinity$/;"	m	class:SMConvexSolver
+set_bound	src/neural_network.py	/^    def set_bound(self, lb, ub):$/;"	m	class:NeuralNetwork
+set_bounds	tool/PeregriNN/NeuralNetwork.py	/^    def set_bounds(self,input_bounds):$/;"	m	class:NeuralNetworkStruct
+set_contract_constraint	src/solver.py	/^    def set_contract_constraint(self, contract_status):$/;"	m	class:Solver
+set_loss_constract_constraint	src/neural_network.py	/^    def set_loss_constract_constraint(self, solver, net_var, loss_bound):$/;"	m	class:NeuralNetwork
+set_lp_constraint_iis_normal	src/solver.py	/^    def set_lp_constraint_iis_normal(self, neuron_status):$/;"	m	class:Solver
+set_lp_objective	src/solver.py	/^    def set_lp_objective(self, neuron_status):$/;"	m	class:Solver
+set_necessary_constraint	src/neural_network.py	/^    def set_necessary_constraint(self, solver, net_var, relu_var, slack_var):$/;"	m	class:NeuralNetwork
+set_neuron_bounds	tool/PeregriNN/solver.py	/^    def set_neuron_bounds(self,model,nn, layer_idx,neuron_idx,phase,layers_masks,bounds = None):$/;"	m	class:Solver
+set_neuron_constraint	src/neural_network.py	/^    def set_neuron_constraint(self, neuron_status, solver, net_var, relu_var, slack_var, trivial = True):$/;"	m	class:NeuralNetwork
+set_output_constract_constraint	src/neural_network.py	/^    def set_output_constract_constraint(self, solver, net_var):$/;"	m	class:NeuralNetwork
+set_output_constraint	src/neural_network.py	/^    def set_output_constraint(self, solver, net_var):$/;"	m	class:NeuralNetwork
+set_target	src/neural_network.py	/^    def set_target(self, output):$/;"	m	class:NeuralNetwork
+set_target	tool/PeregriNN/NeuralNetwork.py	/^    def set_target(self,target):$/;"	m	class:NeuralNetworkStruct
+set_weights	tool/PeregriNN/NeuralNetwork.py	/^    def set_weights(self,Weights,biases):$/;"	m	class:NeuralNetworkStruct
+show_image	src/solver.py	/^    def show_image(self, image):$/;"	m	class:Solver
+show_solution	src/solver.py	/^    def show_solution(self, size = (28,28)):$/;"	m	class:Solver
+solve	src/SMConvexSolver.py	/^    def solve(self):$/;"	m	class:SMConvexSolver
+solve	src/solver.py	/^    def solve(self):$/;"	m	class:Solver
+solve	tool/PeregriNN/solver.py	/^    def solve(self):$/;"	m	class:Solver
+solve_lp	src/solver.py	/^    def solve_lp(self):$/;"	m	class:Solver
+solve_sat	src/solver.py	/^    def solve_sat(self, start_idx):$/;"	m	class:Solver
+solved	test/test_z3.py	/^solved = solver.check()$/;"	v
+solver	figure/code/Figure_counterexample.py	/^    solver = Solver(nn, certificate = "DUAL") # "DUAL" "IIS" None$/;"	v
+solver	src/solver.py	/^    solver = Solver(nn)$/;"	v
+solver	test/test_example1.py	/^solver = gp.Model() # Convex solver for solving the MILP convex problem$/;"	v
+solver	test/test_example2.py	/^solver = gp.Model() # Convex solver for solving the MILP convex problem$/;"	v
+solver	test/test_gurobi.py	/^solver = gp.Model() # Convex solver for solving the MILP convex problem$/;"	v
+solver	test/test_z3.py	/^solver = Solver()$/;"	v
+split_input_space	tool/PeregriNN/utils/sample_network.py	/^def split_input_space(nn,bounds,MAX_SPLITS = 128):$/;"	f
+split_input_space1	tool/PeregriNN/utils/sample_network.py	/^def split_input_space1(nn,bounds,MAX_SPLITS = 100):$/;"	f
+split_input_space2	tool/PeregriNN/utils/sample_network.py	/^def split_input_space2(nn,bounds,MAX_SPLITS = 128):$/;"	f
+split_interval	tool/PeregriNN/utils/sample_network.py	/^def split_interval(interval_bound,dim_to_split):$/;"	f
+start	src/perception_system_verification.py	/^start = time.time()$/;"	v
+state	src/perception_system_verification.py	/^    state = state_$/;"	v
+state	src/perception_system_verification.py	/^state = env.reset()[0]$/;"	v
+target	figure/code/Figure_counterexample.py	/^    target = np.argmax(output)$/;"	v
+target	src/neural_network.py	/^    target = nn.evaluate(image)$/;"	v	class:NeuralNetwork
+target	src/solver.py	/^    target = np.argmax(nn.evaluate(image))$/;"	v
+test	data/MNIST/model.py	/^def test(model, device, test_loader, loss_type):$/;"	f
+test	figure/code/Table_training_validation.py	/^def test(model_name):$/;"	f
+test_decision_validity	tool/PeregriNN/solver.py	/^    def test_decision_validity(self,nn,fixed_relus):$/;"	m	class:Solver
+time	run.py	/^                time = getTime()$/;"	v
+train	data/MNIST/model.py	/^def train(args, model, device, train_loader, optimizer, loss_type, epoch):$/;"	f
+trajectory	src/perception_system_verification.py	/^trajectory = []$/;"	v
+trueStates	src/perception_system_verification.py	/^trueStates = []$/;"	v
+true_state	src/perception_system_verification.py	/^true_state = Checker.addVars(200, name="state")$/;"	v
+ub	figure/code/Figure_counterexample.py	/^    ub = np.minimum(image + d, 1)$/;"	v
+ub	src/neural_network.py	/^    ub = np.minimum(image + delta, 1)$/;"	v	class:NeuralNetwork
+ub	src/solver.py	/^    ub = np.minimum(image + delta, 1)$/;"	v
+unnormalize_input	tool/PeregriNN/NeuralNetwork.py	/^    def unnormalize_input(self,inputIndex, val):$/;"	m	class:NeuralNetworkStruct
+unsafe	figure/code/Figure_counterexample.py	/^    unsafe = solver.solve()$/;"	v
+update_bounds	tool/PeregriNN/NeuralNetwork.py	/^    def update_bounds(self,layer_idx,neuron_idx,bounds,layers_mask = None):$/;"	m	class:NeuralNetworkStruct
+x	data/test/model.py	/^x = torch.tensor([[0], [0.51], [1]]).double()$/;"	v
+x1	test/test_z3.py	/^x1 = Bool('x1')$/;"	v
+x2	test/test_z3.py	/^x2 = Bool('x2')$/;"	v
+y1	test/test_z3.py	/^y1 = Bool('y1')$/;"	v

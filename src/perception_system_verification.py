@@ -1,5 +1,6 @@
 # Mountain Car Perception System Verification
 import gurobipy as gp
+from gurobipy import GRB
 import numpy as np
 import random 
 import matplotlib.pyplot as plt
@@ -73,6 +74,8 @@ end = time.time()
 
 perception_time = end - start
 print("Perception Contract Verification", perception_time)
+print(Checker.Status)
+input()
 
 # DQN Verification
 
