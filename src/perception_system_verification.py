@@ -106,7 +106,7 @@ def getResult():
     return "Unknown"
 
 command = "python3 mountaincar_verification.py"
-delta = 0.01
+delta = 0.08
 model = "../data/MountainCar/MCDQN.h5"
 
 start = time.time()

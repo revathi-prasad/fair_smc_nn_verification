@@ -45,17 +45,18 @@ base_dir = os.path.dirname(os.path.abspath(__file__))
 model_list = []
 #  model_list.extend(["{}/data/MNIST/model/net_64.pt".format(base_dir)])
 #  model_list.extend(["{}/data/MNIST/model/net_256.pt".format(base_dir)])
-
-model_list.extend(["{}/data/MNIST/model/net_64.pt".format(base_dir), "{}/data/MNIST/model/net_128.pt".format(base_dir), \
-    "{}/data/MNIST/model/net_256.pt".format(base_dir) ])
-model_list.extend(["{}/data/MNIST/model/net_64_64.pt".format(base_dir), "{}/data/MNIST/model/net_128_64.pt".format(base_dir) ])
-model_list.extend(["{}/data/MNIST/model/net_32.pt".format(base_dir), "{}/data/MNIST/model/net_32_32.pt".format(base_dir), "{}/data/MNIST/model/net_32_32_32.pt".format(base_dir), "{}/data/MNIST/model/net_32_32_32_32.pt".format(base_dir)])
+ 
+#model_list.extend(["{}/data/MNIST/model/net_64.pt".format(base_dir), "{}/data/MNIST/model/net_128.pt".format(base_dir), \
+#    "{}/data/MNIST/model/net_256.pt".format(base_dir) ])
+#model_list.extend(["{}/data/MNIST/model/net_64_64.pt".format(base_dir), "{}/data/MNIST/model/net_128_64.pt".format(base_dir) ])
+#model_list.extend(["{}/data/MNIST/model/net_32.pt".format(base_dir), "{}/data/MNIST/model/net_32_32.pt".format(base_dir), "{}/data/MNIST/model/net_32_32_32.pt".format(base_dir), "{}/data/MNIST/model/net_32_32_32_32.pt".format(base_dir)])
+model_list.append("{}/data/MNIST/model/net_64.pt".format(base_dir))
 
 #  image_list = ["{}/data/MNIST/image/train_2.jpg".format(base_dir)]
-image_list = ["{}/data/MNIST/image/train_1.jpg".format(base_dir), "{}/data/MNIST/image/train_2.jpg".format(base_dir), "{}/data/MNIST/image/train_3.jpg".format(base_dir), "{}/data/MNIST/image/train_4.jpg".format(base_dir), "{}/data/MNIST/image/train_5.jpg".format(base_dir)]
+image_list = ["{}/data/MNIST/image/train_2.jpg".format(base_dir)] #, "{}/data/MNIST/image/train_2.jpg".format(base_dir), "{}/data/MNIST/image/train_3.jpg".format(base_dir), "{}/data/MNIST/image/train_4.jpg".format(base_dir), "{}/data/MNIST/image/train_5.jpg".format(base_dir)]
 
 #delta_list = [ 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08 ]
-delta_list = [ 0.06 ]
+delta_list = [ 0.01 ]
 
 command = "python3 src/mnist_verification.py"
 #  command = "python3 tool/PeregriNN/peregriNN.py"
