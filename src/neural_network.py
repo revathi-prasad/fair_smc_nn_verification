@@ -2,7 +2,7 @@ import gurobipy as gp
 import numpy as np
 
 eps = 1E-3
-
+ 
 class NeuralNetwork():
     __slots__ = ('weight', "biase", "num_neuron", "output", "target", "bound_before_activation", "equation_before_activation", "equation_after_activation", "neuron_status", "nonlinear_neuron")
 
@@ -87,8 +87,6 @@ class NeuralNetwork():
         # we should set bound after loading the model
         if (self.weight == [] or self.biase ==  [] or self.num_neuron == []):
             raise ValueError("loading the model is required before setting the bound")
-        elif (self.target == -1):
-            raise ValueError("setting the target is required before setting the bound")
         else:
             # setting the bound before activation function for each layer
             num_input = self.num_neuron[0]
