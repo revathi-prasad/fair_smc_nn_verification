@@ -1,5 +1,6 @@
 import gurobipy as gp
 import numpy as np
+import pandas as pd
 
 eps = 1E-3
  
@@ -70,7 +71,7 @@ class NeuralNetwork():
             elif len(item.shape) == 1:
                 self.biase.append(item.numpy());
             else: assert(False)
-
+        
         self.num_neuron.append(len(self.biase[-1]));
 
     def set_target(self, output):
@@ -90,8 +91,10 @@ class NeuralNetwork():
         else:
             # setting the bound before activation function for each layer
             num_input = self.num_neuron[0]
-            assert(lb.shape == (num_input, ))
-            assert(ub.shape == (num_input, ))
+            print(num_input)
+            print(lb.shape)
+            assert(lb.shape == (num_input,))
+            assert(ub.shape == (num_input,))
             # the bound for the input layer is the input bound
             self.bound_before_activation = [np.hstack((np.expand_dims(lb, axis = 1), np.expand_dims(ub, axis = 1)))]
             self.bound_before_activation.extend([[]] * (len(self.num_neuron) - 1))
@@ -107,8 +110,7 @@ class NeuralNetwork():
             self.__init_nonliear_neuron()
 
     def compute_bound(self, neuron_status = None):
-        # equation.shape: [num_equations, num_variables]
-        # interval.shape: [num_variables, 2], first column is the lower bounds and the second column is the upper bounds
+
         def compute_bound(equation, interval):
             # compute the interval for equations
             # return: np.ndarray([num_equations, 2])
@@ -118,8 +120,6 @@ class NeuralNetwork():
         def forward_linear(weight, bias, lower_eq, upper_eq):
             # compute the equations after linear transformation
             # return: np.ndarray([num_equations, num_variables])
-            #  print(weight, bias)
-            #  input()
             lower_eq_new = np.matmul(np.maximum(weight, 0), lower_eq) + np.matmul(np.minimum(weight, 0), upper_eq)
             upper_eq_new = np.matmul(np.maximum(weight, 0), upper_eq) + np.matmul(np.minimum(weight, 0), lower_eq)
             lower_eq_new[:,-1] += bias
@@ -129,7 +129,7 @@ class NeuralNetwork():
             # compute the equations after relu activation function
             # return shape: [num_equations, num_variables]
 
-            #  First, handle lower euation
+            #  First, handle lower equation
             lower_eq_new = np.zeros(lower_eq.shape)
 
             #    1. if the lower bound of the lower equation >= 0
@@ -159,11 +159,12 @@ class NeuralNetwork():
                 upper_eq_new[mask] = upper_eq[mask] * slope
                 upper_eq_new[:, -1][mask] -= ((upper_eq_bound[:, 1][mask] * upper_eq_bound[:, 0][mask]) / (upper_eq_bound[:, 1][mask] - upper_eq_bound[:, 0][mask]))
 
-            # Finally, handel the situation when the neuron status is designated.
+            # Finally, handle the situation when the neuron status is designated.
             #  print("positive neuron: {}".format(positive_neuron))
             #  print("negative neuron: {}".format(negative_neuron))
             #  print(lower_eq)
             #  print(upper_eq)
+
             if positive_neuron is not None and positive_neuron.size > 0:
                 lower_eq_new[positive_neuron] = lower_eq[positive_neuron]
                 upper_eq_new[positive_neuron] = upper_eq[positive_neuron]
@@ -179,6 +180,8 @@ class NeuralNetwork():
         #  print(interval)
         #  print(lower_eq)
         #  input()
+        # 
+        
         for l in range(1, len(self.num_neuron)):
             #  Compute the eqution after the linear transformation
             lower_eq, upper_eq = forward_linear(self.weight[l], self.biase[l], lower_eq, upper_eq)
@@ -222,14 +225,11 @@ class NeuralNetwork():
         #  print("Equation after activation: {}".format(self.equation_after_activation))
         #  input()
 
-    def __init_nonliear_neuron(self): #
+    def __init_nonliear_neuron(self, ): #
         for l in range(1, len(self.num_neuron) - 1):
             active_neuron_mask = self.bound_before_activation[l][:, 0] >= 0
             inactive_neuron_mask = self.bound_before_activation[l][:, 1] <= 0
             self.neuron_status[l] = np.zeros((self.num_neuron[l],))
-            #  print(active_neuron_mask)
-            #  print(inactive_neuron_mask)
-            #  print(self.neuron_status)
             self.neuron_status[l][active_neuron_mask] = 1
             self.neuron_status[l][inactive_neuron_mask] = -1
             self.nonlinear_neuron[l] = np.where(self.neuron_status[l] == 0)[0]
@@ -308,12 +308,15 @@ class NeuralNetwork():
                 else:
                     neuron_constraint[-1][-1].append(None)
                     if (trivial):
+                        # looser bound: example (0, 5) check notes
                         trivial_constraint.append(solver.addConstr(relu_var[l][pos] <= ub / (ub - lb) * (net_var[l][pos] - lb)))
 
                         eq = self.equation_after_activation[l][0][pos, :-1]
                         constant = self.equation_after_activation[l][0][pos,-1]
                         trivial_constraint.append(solver.addConstr(relu_var[l][pos] >= np.sum(eq * net_var[0]) + constant))
 
+                        # constraints to check for bounds computed for each x' 
+                        # tighter bound: (0, 1), (2, 5)
                         eq = self.equation_after_activation[l][1][pos, :-1]
                         constant = self.equation_after_activation[l][1][pos,-1]
                         trivial_constraint.append(solver.addConstr(relu_var[l][pos] <= np.sum(eq * net_var[0]) + constant))
@@ -338,45 +341,48 @@ class NeuralNetwork():
 
         solver.update()
 
-    def set_output_constract_constraint(self, solver, net_var):
-        output_layer = len(self.num_neuron) - 1
-        idx = np.argsort(self.bound_before_activation[output_layer][:,1])[::-1] # argsort upper bounds from b to s
-        mask = self.bound_before_activation[output_layer][idx, 1] > self.bound_before_activation[output_layer][self.target,0]
-        mask[idx == self.target] = False
-        idx = idx[mask]
-        #  print(self.bound_before_activation[output_layer][:,1])
-        #  print(self.bound_before_activation[output_layer][:,0])
-        #  print(idx)
-        #  input()
-        constraint = []
-        for i in idx:
-            constraint.append(net_var[output_layer][i] >= net_var[output_layer][self.target] + eps)
-        #  print(constraint)
-        #  input()
-        return constraint
+    # def set_output_constract_constraint(self, solver, net_var):
+    # # def set_output_constract_constraint(self, solver, net_var_1, net_var_2):
+        
+    #     # To Do: Need to edit this part of the code to set output constraints.
+    #     output_layer = len(self.num_neuron) - 1
+    #     idx = np.argsort(self.bound_before_activation[output_layer][:,1])[::-1] # argsort upper bounds from b to s
+    #     # print("Initial idx: ", idx)
+    #     mask = self.bound_before_activation[output_layer][idx, 1] > self.bound_before_activation[output_layer][self.target,0]
+    #     # print("Initial mask: ", mask)
+    #     mask[idx == self.target] = False
+    #     # print("Final Mask: ", mask)
+    #     idx = idx[mask]
+    #     # print("After editing idx: ", idx)
+    #     constraint = []
+    #     for i in idx:
+    #         constraint.append(net_var[output_layer][i] >= 0.5)
+    #         constraint.append(net_var[output_layer][i] <= 0.5)
+    #         print("Output Contract Constraint: ", constraint)
+    #     return constraint
 
-    def set_loss_constract_constraint(self, solver, net_var, loss_bound):
-        output_layer = len(self.num_neuron) - 1
-        var = net_var[output_layer]
-        var_len = len(var)
+    # def set_loss_constract_constraint(self, solver, net_var, loss_bound):
+    #     output_layer = len(self.num_neuron) - 1
+    #     var = net_var[output_layer]
+    #     var_len = len(var)
 
-        constraint = []
-        for combination in range(1 << var_len):
-            expr = gp.LinExpr()
-            for v in range(var_len):
-                if combination & (1 << v):
-                    expr += var[v] - self.output[v]
-                else:
-                    expr += -1 * (var[v] - self.output[v])
-            constraint.append(expr >= loss_bound + eps)
-            #  print(expr)
-            #  input()
+    #     constraint = []
+    #     for combination in range(1 << var_len):
+    #         expr = gp.LinExpr()
+    #         for v in range(var_len):
+    #             if combination & (1 << v):
+    #                 expr += var[v] - self.output[v]
+    #             else:
+    #                 expr += -1 * (var[v] - self.output[v])
+    #         constraint.append(expr >= loss_bound + eps)
+    #         #  print(expr)
+    #         #  input()
 
-        #  print(constraint)
-        #  input()
-        return constraint
+    #     #  print(constraint)
+    #     #  input()
+    #     return constraint
 
-    def evaluate(self, data, softmax = False):
+    def evaluate(self, data, sigmoid = False):
         prev = data
         for l in range(1, len(self.num_neuron)):
             W = self.weight[l]
@@ -384,22 +390,31 @@ class NeuralNetwork():
 
             if(l != len(self.num_neuron) - 1):
                 net = np.matmul(W, prev) + b
-                #  print("result in layer {}: {}".format(l, net))
                 prev = np.maximum(0, net)
             else:
                 prev = np.matmul(W, prev) + b
         
-        if softmax:
-            prev = self.__softmax(prev)
+        # if softmax:
+        #     prev = self.__softmax(prev)
+
+        if sigmoid:
+            prev = self.__sigmoid(prev)
+        
+        # print("prev: ", prev)
 
         return prev
 
     @staticmethod
-    def __softmax(x):
-        e_x = np.exp(x)
-        return e_x / np.sum(e_x)
+    # def __softmax(x):
+    #     e_x = np.exp(x)
+    #     return e_x / np.sum(e_x)
+    
+    @staticmethod
+    def __sigmoid(x):
+        return 1 / (1 + np.exp(-x))
 
     def nonlinear_neuron_position(self, layer, idx):
+        # print("Non-Linear Neuron Position: ", self.nonlinear_neuron[layer][idx], layer, idx)
         return self.nonlinear_neuron[layer][idx]
 
     def check_status(self, layer, idx):
@@ -468,37 +483,83 @@ class NeuralNetwork():
 
 
 if __name__ == "__main__":
-    from PIL import Image
-    image = Image.open("data/MNIST/image/train_2.jpg")
-    #  image = Image.open("data/test/image/image_shine.png")
-    #  image = Image.open("data/test/image/image_1.jpg")
-    image = np.array(image).reshape((-1))/255.0
-    #  delta = 0.6
-    delta = 0.01
+    # from PIL import Image
+    # image = Image.open("data/MNIST/image/train_2.jpg")
+    # #  image = Image.open("data/test/image/image_shine.png")
+    # #  image = Image.open("data/test/image/image_1.jpg")
+    # image = np.array(image).reshape((-1))/255.0
+    # #  delta = 0.6
+    # delta = 0.01
     #  delta = 1
-    lb = np.maximum(image - delta, 0)
-    ub = np.minimum(image + delta, 1)
-    #  print(lb)
-    #  print(ub)
 
-    #  image = np.zeros((1,))
-    #  delta = 0.1
-    #  lb = image - delta
-    #  ub = image + delta
+    # image = np.zeros((1,))
+    # delta = 0.1
+    # lb = image - delta
+    # ub = image + delta
 
     nn = NeuralNetwork()
+    #  nn.load_model("/Users/revathiprasad/Documents/GitHub/smc_nn_verification/data/Adult/model/net_32.pt")
     #  nn.load_model("data/MNIST/model/net_64.pt")
     #  nn.load_model("data/MNIST/model/net_32.pt")
-    nn.load_model("data/MNIST/model/net_32_32.pt")
     #  nn.load_model("data/test/model/test_shine.pt")
     #  nn.load_model("data/test/model/test_1.pt")
 
-    target = nn.evaluate(image)
-    nn.set_target(target)
+    #  target = nn.evaluate(image)
+    #  nn.set_target(target)
     #  print(image)
     #  print(target)
+    
+    # test_df_raw = pd.read_csv("/Users/revathiprasad/Documents/GitHub/smc_nn_verification/data/Adult/adult_test.csv")
+    # test_cols = ['categories__Race_Amer-Indian-Eskimo', 'categories__Race_Asian-Pac-Islander', 'categories__Race_Black', 'categories__Race_Other', 'categories__Race_White', 
+                # 'categories__Sex_Female', 'categories__Sex_Male', 'normalise__Age', 'normalise__fnlwgt', 'normalise__Education-Num', 'normalise__Capital Gain', 
+                # 'normalise__Capital Loss', 'normalise__Hours per week', 'categories__Workclass_Federal-gov', 
+                # 'categories__Workclass_Local-gov', 'categories__Workclass_Never-worked', 'categories__Workclass_Private', 
+                # 'categories__Workclass_Self-emp-inc', 'categories__Workclass_Self-emp-not-inc', 'categories__Workclass_State-gov', 
+                # 'categories__Workclass_Without-pay', 'categories__Workclass_nan', 'categories__Education_10th', 'categories__Education_11th', 
+                # 'categories__Education_12th', 'categories__Education_1st-4th', 'categories__Education_5th-6th', 'categories__Education_7th-8th', 
+                # 'categories__Education_9th', 'categories__Education_Assoc-acdm', 'categories__Education_Assoc-voc', 'categories__Education_Bachelors', 
+                # 'categories__Education_Doctorate', 'categories__Education_HS-grad', 'categories__Education_Masters', 'categories__Education_Preschool', 
+                # 'categories__Education_Prof-school', 'categories__Education_Some-college', 'categories__Martial Status_Divorced', 'categories__Martial Status_Married-AF-spouse', 
+                # 'categories__Martial Status_Married-civ-spouse', 'categories__Martial Status_Married-spouse-absent', 'categories__Martial Status_Never-married', 
+                # 'categories__Martial Status_Separated', 'categories__Martial Status_Widowed', 'categories__Occupation_Adm-clerical', 
+                # 'categories__Occupation_Armed-Forces', 'categories__Occupation_Craft-repair', 'categories__Occupation_Exec-managerial', 
+                # 'categories__Occupation_Farming-fishing', 'categories__Occupation_Handlers-cleaners', 'categories__Occupation_Machine-op-inspct', 
+                # 'categories__Occupation_Other-service', 'categories__Occupation_Priv-house-serv', 'categories__Occupation_Prof-specialty', 
+                # 'categories__Occupation_Protective-serv', 'categories__Occupation_Sales', 'categories__Occupation_Tech-support', 
+                # 'categories__Occupation_Transport-moving', 'categories__Occupation_nan', 'categories__Relationship_Husband', 
+                # 'categories__Relationship_Not-in-family', 'categories__Relationship_Other-relative', 'categories__Relationship_Own-child', 
+                # 'categories__Relationship_Unmarried', 'categories__Relationship_Wife', 'categories__Country_Cambodia', 'categories__Country_Canada', 
+                # 'categories__Country_China', 'categories__Country_Columbia', 'categories__Country_Cuba', 'categories__Country_Dominican-Republic', 
+                # 'categories__Country_Ecuador', 'categories__Country_El-Salvador', 'categories__Country_England', 'categories__Country_France', 
+                # 'categories__Country_Germany', 'categories__Country_Greece', 'categories__Country_Guatemala', 'categories__Country_Haiti', 
+                # 'categories__Country_Holand-Netherlands', 'categories__Country_Honduras', 'categories__Country_Hong', 'categories__Country_Hungary', 
+                # 'categories__Country_India', 'categories__Country_Iran', 'categories__Country_Ireland', 'categories__Country_Italy', 
+                # 'categories__Country_Jamaica', 'categories__Country_Japan', 'categories__Country_Laos', 'categories__Country_Mexico', 
+                # 'categories__Country_Nicaragua', 'categories__Country_Outlying-US(Guam-USVI-etc)', 'categories__Country_Peru', 
+                # 'categories__Country_Philippines', 'categories__Country_Poland', 'categories__Country_Portugal', 'categories__Country_Puerto-Rico', 
+                # 'categories__Country_Scotland', 'categories__Country_South', 'categories__Country_Taiwan', 'categories__Country_Thailand', 
+                # 'categories__Country_Trinadad&Tobago', 'categories__Country_United-States', 'categories__Country_Vietnam', 'categories__Country_Yugoslavia', 
+                # 'categories__Country_nan']
+    
+    # y_test = test_df_raw.iloc[:,109].values
+    # print(y_test)
+    # test_df = test_df_raw.drop(columns=['Unnamed: 0','Labels'], axis=1)
+    # test_df = test_df.loc[:,test_cols]
+    # x_test = test_df.iloc[:,:].values
+    # lb_non_sensitive_data = x_test[:,7:].min(axis=0).reshape(101,1)
+    # ub_non_sensitive_data = x_test[:,7:].max(axis=0).reshape(101,1)
+    # lb_sensitive_data = np.zeros((7,1))
+    # ub_sensitive_data = np.ones((7,1))
 
-    nn.set_bound(lb, ub)
+    # print(lb_sensitive_data.shape)
+    # print(lb_non_sensitive_data.shape)
+    # lb = np.vstack((lb_sensitive_data, lb_non_sensitive_data))
+    # ub = np.vstack((ub_sensitive_data, ub_non_sensitive_data))
+
+    # lb = lb.flatten()
+    # ub = ub.flatten()
+
+    #  nn.set_bound(lb, ub)
     #  print(nn.neuron_status)
     #  print(len(np.nonzero(nn.neuron_status[1] == 1)[0]) + len(np.nonzero(nn.neuron_status[2] == 1)[0]))
     #  print(len(np.nonzero(nn.neuron_status[1] == -1)[0]) + len(np.nonzero(nn.neuron_status[2] == -1)[0]))
@@ -515,20 +576,21 @@ if __name__ == "__main__":
     #  print(nn.evaluate(image))
     #  print(nn.evaluate(image, True))
     #  input()
-    neuron_status = [[]]
-    for i in range(1, len(nn.num_neuron) - 1):
-        neuron_status.append(np.zeros((len(nn.nonlinear_neuron[i]),)))
-    neuron_status.append([])
+    # neuron_status = [[]]
+    # for i in range(1, len(nn.num_neuron) - 1):
+    #     neuron_status.append(np.zeros((len(nn.nonlinear_neuron[i]),)))
+    # neuron_status.append([])
+    # print(neuron_status)
 
-    neuron_status[1][0] = -1
-    #  neuron_status[1][1] = -1
-    #  neuron_status[2][0] = 1
-    #  print(neuron_status)
+    # neuron_status[1][0] = -1
+    # neuron_status[1][1] = -1
+    # neuron_status[2][0] = 1
+    # print(neuron_status)
 
 
-    nn.compute_bound(neuron_status)
+    #  nn.compute_bound(nn.neuron_status)
 
-    print(nn)
+    #  print(nn)
     #  print(neuron_status)
     #  print(nn.compute_new_neuron_status())
     #  print(nn.nonlinear_neuron)

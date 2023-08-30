@@ -15,10 +15,10 @@ if __name__ == "__main__":
 
     # arguments management
     parser = argparse.ArgumentParser(description="PeregriNN model checker") 
-    parser.add_argument('network',help="path to neural network nnet file")
-    parser.add_argument('pos',type = float, help="position")
-    parser.add_argument('v',type = float, help="velocity")
-    parser.add_argument('eps',type = float, help="eps perturbation")
+    parser.add_argument('--network',help="path to neural network nnet file")
+    parser.add_argument('--pos',type = float, help="position")
+    parser.add_argument('--v',type = float, help="velocity")
+    parser.add_argument('--eps',type = float, help="eps perturbation")
     args = parser.parse_args()
 
     #  args.pos = 0.23245162197379604

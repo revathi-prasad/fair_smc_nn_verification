@@ -11,13 +11,20 @@ class Solver:
     LOSS_CONTRACT           = False
     LOSS_BOUND              = 0.5
 
-    def __init__(self, nn, certificate = None, verbose=False, debug = False):
+    def __init__(self, nn, nn1, disturb, diff, certificate = "DUAL", verbose=False, debug = False):
+    # def __init__(self, nn, certificate = None, verbose=False, debug = False):
         """
         Constructor method
         """
+        # changed this method and added disturb and diff from child class. But this solver can't be used as it is for 
+        # mnist and other verification methods. disturb, and diff needs to be commented out
+
         assert(certificate in ("IIS", "DUAL", None))
         self.nn                      = nn
+        self.nn1                     = nn1
         self.certificate             = certificate
+        self.disturb                 = disturb
+        self.diff                    = diff
         self.classification_contract = self.CLASSIFICATION_CONTRACT
         self.loss_contract           = self.LOSS_CONTRACT
         self.done                    = False
@@ -128,15 +135,18 @@ class Solver:
             self.contract_constraint.extend(self.nn.set_output_constract_constraint(self.lp_solver, self.net_var))
         if self.loss_contract:
             self.contract_constraint.extend(self.nn.set_loss_constract_constraint(self.lp_solver, self.net_var, self.LOSS_BOUND))
+        
         assert(self.contract_constraint)
+
         self.contract_bool = [z3.Bool("contract_{}".format(i)) for i in range(len(self.contract_constraint))]
 
         self.sat_solver.add(z3.Or(self.contract_bool))
 
         self.lp_solver.update()
+        # print(self.sat_solver.assertions())
 
         #if self.debug:
-        print(self.network_bool)
+        # print(self.network_bool)
         #print(self.contract_bool)
             #print(self.contract_constraint)
             #print(self.sat_solver.assertions())
@@ -180,8 +190,6 @@ class Solver:
         """
         # Solve the SAT problem and fetch the solution
         for i, b in enumerate(self.contract_bool[start_idx:], start_idx): # instersting
-            
-            # print("index: {}, bool: {}".format(i, b))
             solved = self.sat_solver.check(b) ## Check b means check with this constraint
             if solved == z3.sat:
                 if self.debug:
@@ -201,10 +209,10 @@ class Solver:
 
         #  check boolean
         #  neuron_status = [np.zeros(len(n)) for n in self.nn.nonlinear_neuron[:-1]]                            # version 1
-        neuron_status = self.check_neuron_status()   ## check bool variables based on results from sat solver   # version 2
+        neuron_status = self.check_neuron_status(self.network_bool, self.nn.nonlinear_neuron)   ## check bool variables based on results from sat solver   # version 2
         contract_status = self.check_contract_status()
-        print("neuron_status: {}".format(neuron_status))
-        print("contract_status: {}".format(contract_status))
+        # print("neuron_status: {}".format(neuron_status))
+        # print("contract_status: {}".format(contract_status))
 
         neuron_constraint = []
         contract_constraint = self.set_contract_constraint(contract_status) ## add constract lp constraint if 
@@ -279,14 +287,16 @@ class Solver:
             assert_neuron_status_from_model = self.assert_neuron_status(assert_neuron_status_from_model, neuron_status)
             self.remove_lp_constraint(neuron_constraint, [], trivial_constraint)
 
-    def check_neuron_status(self):
+    def check_neuron_status(self, network_b, nonlinear_neuron):
         model = self.sat_solver.model() # get results of set solver
 
-        neuron_status = [np.zeros(len(n), dtype = int) for n in self.nn.nonlinear_neuron[:-1]]
-        for layer, network_bool in enumerate(self.network_bool):
+        neuron_status = [np.zeros(len(n), dtype = int) for n in nonlinear_neuron[:-1]]
+        
+        # print(network_b)
+        
+        for layer, network_bool in enumerate(network_b):
             for i, b in enumerate(network_bool):
-                #  print(layer, i, b, model[b])
-                if model[b] is None: # ?
+                if model[b] is None: # network_boolean variables (Non-Linear, Positive, Negative)
                     neuron_status[layer][i] = 0
                 elif model[b]:
                     neuron_status[layer][i] = 1
@@ -297,7 +307,6 @@ class Solver:
 
     def check_contract_status(self):
         model = self.sat_solver.model()
-
         contract_status = np.zeros(len(self.contract_bool), dtype = int)
         for i, b in enumerate(self.contract_bool):
             if model[b] is None:
@@ -309,12 +318,21 @@ class Solver:
             else: assert(False)
         return contract_status
 
+    # changed this part
     def set_contract_constraint(self, contract_status):
         contract_constraint = []
+        print(contract_status)
         for i, s in enumerate(contract_status):
             if s == 1:
-                contract_constraint.append(self.lp_solver.addConstr(self.contract_constraint[i]))
+                # print(i)
+                if i == 0:
+                    for j in range(2):
+                        contract_constraint.append(self.lp_solver.addConstr(self.contract_constraint_1[j+i]))
+                else:
+                    for j in range(2):
+                        contract_constraint.append(self.lp_solver.addConstr(self.contract_constraint_1[j+i+1]))
         self.lp_solver.update()
+        print("contract_constraint: ",contract_constraint)
         return contract_constraint
 
     def assert_neuron_status(self, assert_neuron_status_from_model, neuron_status):
@@ -405,6 +423,11 @@ class Solver:
         """
         # Solve the convex problem
         self.lp_solver.optimize()
+        # self.lp_solver.write("/Users/revathiprasad/Documents/GitHub/smc_nn_verification/src/model_mnist.mps")
+
+        self.lp_solver.write("solver.lp")
+        print("write")
+
         if self.debug:
             self.lp_solver.write("solver.lp")
             print("write")
@@ -414,10 +437,13 @@ class Solver:
             input()
 
         if self.certificate == "IIS" or self.certificate is None:
+            # print("Hi!")
             return self.lp_solver.Status == 2
         elif self.certificate == "DUAL":
+            # print("Hi!")
             return self.lp_solver.Status == 2 and self.lp_solver.objVal == 0
-        else: assert(False)
+        else: 
+            assert(False)
 
     ##
     def check_solution(self, neuron_status, trivial_constraint):
@@ -590,7 +616,8 @@ class Solver:
     def print_solution(self):
         print("conflict data: {}".format(self.solution[0]))
         print("conflict output: {}".format(self.solution[1]))
-        print("actual output: {}".format(self.nn.evaluate(self.solution[0])))
+        print("actual output 1: {}".format(1 if self.nn.evaluate(self.solution[0][0])>=0 else 0))
+        print("actual output 2: {}".format(1 if self.nn.evaluate(self.solution[0][1])>=0 else 0))
         print()
 
     def show_solution(self, size = (28,28)):
@@ -602,23 +629,23 @@ class Solver:
         plt.imshow(image)
         plt.show()
 
-if __name__ == "__main__":
-    from PIL import Image
-    image = Image.open("data/test/image/image_1.jpg")
-    image = np.array(image).reshape((-1))/255.0
-    delta = 0.35
-    lb = np.maximum(image - delta, 0)
-    ub = np.minimum(image + delta, 1)
+# if __name__ == "__main__":
+#     from PIL import Image
+#     image = Image.open("/Users/revathiprasad/Documents/GitHub/smc_nn_verification/data/test/image/image_1.jpg")
+#     image = np.array(image).reshape((-1))/255.0
+#     delta = 0.35
+#     lb = np.maximum(image - delta, 0)
+#     ub = np.minimum(image + delta, 1)
 
-    nn = NeuralNetwork()
+#     nn = NeuralNetwork()
 
-    nn.load_model("data/test/model/test.pt")
+#     nn.load_model("/Users/revathiprasad/Documents/GitHub/smc_nn_verification/data/test/model/test_trivial.pt")
 
-    target = np.argmax(nn.evaluate(image))
-    nn.set_target(target)
+#     target = np.argmax(nn.evaluate(image))
+#     nn.set_target(target)
 
-    nn.set_bound(lb, ub)
+#     nn.set_bound(lb, ub)
 
-    solver = Solver(nn)
-    solver.init()
-    solver.solve()
+#     solver = Solver(nn)
+#     solver.init()
+#     solver.solve()

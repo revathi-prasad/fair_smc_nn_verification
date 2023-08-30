@@ -15,10 +15,10 @@ if __name__ == "__main__":
 
     # arguments management
     parser = argparse.ArgumentParser(description="PeregriNN model checker") 
-    parser.add_argument('network',help="path to neural network nnet file")
-    parser.add_argument('image',help="path to image file")
-    parser.add_argument('eps',type = float, help="eps perturbation")
-    parser.add_argument('--certificate', '-c', default = "DUAL", choices=['Dual', 'IIS'], help="certification")
+    parser.add_argument('--network', default="/Users/revathiprasad/Documents/GitHub/smc_nn_verification/data/MNIST/model/net_32.pt", help="path to neural network nnet file")
+    parser.add_argument('--image', default="/Users/revathiprasad/Documents/GitHub/smc_nn_verification/data/MNIST/image/train_2.jpg", help="path to image file")
+    parser.add_argument('--eps', default=0.5, type = float, help="eps perturbation")
+    parser.add_argument('--certificate', '-c', default = "IIS", choices=['Dual', 'IIS'], help="certification")
     args = parser.parse_args()
 
     image = Image.open(args.image)
@@ -29,9 +29,9 @@ if __name__ == "__main__":
 
     nn = NeuralNetwork()
     nn.load_model(args.network)
-    #nn.load_model("data/test/model/test.pt")
+    #  nn.load_model("data/test/model/test.pt")
 
-    # must set target before setting bound
+    #  must set target before setting bound
     nn.set_target(nn.evaluate(image))
     nn.set_bound(lb, ub)
 
@@ -41,13 +41,13 @@ if __name__ == "__main__":
     #  print(np.argmax(nn.evaluate(image)))
 
     solver = Solver(nn, certificate = args.certificate, debug = False) # "DUAL" "IIS" None
-
     unsafe = solver.solve()
+
     if unsafe:
         counterExp, output = solver.solution
         target = np.argmax(output)
         loss = np.sum(np.abs(output - nn.output))
         solver.print_solution()
-        #  print("target: {}".format(target))
-        #  print("loss: {}".format(loss))
+        print("target: {}".format(target))
+        print("loss: {}".format(loss))
 

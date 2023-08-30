@@ -4,7 +4,7 @@ sys.path.insert(0, "{}/../../src".format(os.path.dirname((os.path.realpath(__fil
 import numpy as np
 from PIL import Image
 import matplotlib.pyplot as plt
-from neural_network import NeuralNetwork
+from fairness.neural_network import NeuralNetwork
 from solver import Solver
 
 image_file = "../../../NeuralNetwork_Verifier/data/MNIST/image/train_2.jpg"
